@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono, Noto_Sans, Playfair_Display } from "next/font/google"
-
 import "@workspace/ui/globals.css"
+
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@workspace/ui/lib/utils";
 

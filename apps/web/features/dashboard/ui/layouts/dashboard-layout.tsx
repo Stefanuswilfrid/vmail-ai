@@ -1,4 +1,6 @@
+import { SidebarProvider } from "@workspace/ui/components/sidebar"
 import { cookies } from "next/headers"
+import { DashboardSidebar } from "../components/dashboard-sidebar"
 
 export const DashboardLayout = async ({
   children,
