@@ -25,7 +25,11 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", notoSans.variable, playfairDisplayHeading.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+        <div className="w-screen h-screen">
+            {children}
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   )

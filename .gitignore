@@ -26,6 +26,7 @@ coverage
 out/
 build
 dist
+.pnpm-store/*
 
 
 # Debug
@@ -37,3 +38,4 @@ npm-debug.log*
 
 
 VAPI/
+
