@@ -8,13 +8,21 @@
  * @module
  */
 
+import type * as public_conversations from "../public/conversations.js";
+import type * as system_ai_agents_supportAgent from "../system/ai/agents/supportAgent.js";
+import type * as system_ai_constants from "../system/ai/constants.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  "public/conversations": typeof public_conversations;
+  "system/ai/agents/supportAgent": typeof system_ai_agents_supportAgent;
+  "system/ai/constants": typeof system_ai_constants;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
@@ -42,4 +50,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  agent: import("@convex-dev/agent/_generated/component.js").ComponentApi<"agent">;
+};
