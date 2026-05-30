@@ -1,14 +1,41 @@
 "use client";
 import { useAtomValue, useSetAtom } from "jotai";
+import { AISuggestion, AISuggestions } from "@workspace/ui/components/ai/suggestion";
+import { useThreadMessages, toUIMessages } from "@convex-dev/agent/react";
+
 import { contactSessionIdAtomFamily, conversationIdAtom, organizationIdAtom, screenAtom, widgetSettingsAtom } from "../../atoms/widget-atoms";
 import { useInfiniteScroll } from "@workspace/ui/hooks/use-infinite-scroll";
-
 import { z } from "zod"
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import { AIResponse } from "@workspace/ui/components/ai/response";
+import { Form, FormField } from "@workspace/ui/components/form";
 
 import { useMemo } from "react";
 import { WidgetHeader } from "../components/widget-header";
 import { Button } from "@workspace/ui/components/button";
 import { ArrowLeftIcon, MenuIcon } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { useAction, useQuery } from "convex/react";
+
+import {
+    AIConversation,
+    AIConversationContent,
+} from "@workspace/ui/components/ai/conversation";
+
+import {
+  AIInput,
+  AIInputSubmit,
+  AIInputTextarea,
+  AIInputToolbar,
+  AIInputTools,
+} from "@workspace/ui/components/ai/input";
+
+import {
+    AIMessage,
+    AIMessageContent,
+} from "@workspace/ui/components/ai/message";
+import { DicebearAvatar } from "@workspace/ui/components/dicebear-avatar";
 
 const formSchema = z.object({
   message: z.string().min(1, "Message is required"),
