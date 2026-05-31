@@ -3,7 +3,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { AISuggestion, AISuggestions } from "@workspace/ui/components/ai/suggestion";
 import { useThreadMessages, toUIMessages } from "@convex-dev/agent/react";
 
-import { contactSessionIdAtomFamily, conversationIdAtom, organizationIdAtom, screenAtom, widgetSettingsAtom } from "../../atoms/widget-atoms";
+import { contactSessionIdAtom, conversationIdAtom, screenAtom, widgetSettingsAtom } from "../../atoms/widget-atoms";
 import { useInfiniteScroll } from "@workspace/ui/hooks/use-infinite-scroll";
 import { z } from "zod"
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -49,10 +49,7 @@ export const WidgetChatScreen = () => {
 
   const widgetSettings = useAtomValue(widgetSettingsAtom)
   const conversationId = useAtomValue(conversationIdAtom)
-  const organizationId = useAtomValue(organizationIdAtom)
-  const contactSessionId = useAtomValue(
-    contactSessionIdAtomFamily(organizationId || "")
-  )
+  const contactSessionId = useAtomValue(contactSessionIdAtom)
 
   const onBack = () => {
     setConversationId(null)

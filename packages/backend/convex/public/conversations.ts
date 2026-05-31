@@ -45,7 +45,6 @@ export const getMany = query({
           _id: conversation._id,
           _creationTime: conversation._creationTime,
           status: conversation.status,
-          organizationId: conversation.organizationId,
           threadId: conversation.threadId,
           lastMessage,
         };
@@ -100,7 +99,6 @@ export const getOne = query({
 
 export const create = mutation({
   args: {
-    organizationId: v.string(),
     contactSessionId: v.id("contactSessions"),
   },
   handler: async (ctx, args) => {
@@ -118,15 +116,10 @@ export const create = mutation({
       contactSessionId: args.contactSessionId,
     });
 
-    const widgetSettings = await ctx.db
-      .query("widgetSettings")
-      .withIndex("by_organization_id", (q) => 
-        q.eq("organizationId", args.organizationId),
-      )
-      .unique();
+    const widgetSettings = await ctx.db.query("widgetSettings").first();
 
     const { threadId } = await supportAgent.createThread(ctx, {
-      userId: args.organizationId,
+      userId: args.contactSessionId,
     });
 
     await saveMessage(ctx, components.agent, {
@@ -140,7 +133,6 @@ export const create = mutation({
     const conversationId = await ctx.db.insert("conversations", {
       contactSessionId: session._id,
       status: "unresolved",
-      organizationId: args.organizationId,
       threadId,
     });
 

@@ -8,9 +8,12 @@
  * @module
  */
 
+import type * as constants from "../constants.js";
+import type * as public_contactSessions from "../public/contactSessions.js";
 import type * as public_conversations from "../public/conversations.js";
 import type * as system_ai_agents_supportAgent from "../system/ai/agents/supportAgent.js";
 import type * as system_ai_constants from "../system/ai/constants.js";
+import type * as system_contactSessions from "../system/contactSessions.js";
 
 import type {
   ApiFromModules,
@@ -19,9 +22,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  constants: typeof constants;
+  "public/contactSessions": typeof public_contactSessions;
   "public/conversations": typeof public_conversations;
   "system/ai/agents/supportAgent": typeof system_ai_agents_supportAgent;
   "system/ai/constants": typeof system_ai_constants;
+  "system/contactSessions": typeof system_contactSessions;
 }>;
 
 /**

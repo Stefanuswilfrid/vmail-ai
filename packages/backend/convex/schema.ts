@@ -3,7 +3,6 @@ import { v } from "convex/values";
 
 export default defineSchema({
   widgetSettings: defineTable({
-    organizationId: v.string(),
     greetMessage: v.string(),
     defaultSuggestions: v.object({
       suggestion1: v.optional(v.string()),
@@ -17,7 +16,6 @@ export default defineSchema({
   }),
   conversations: defineTable({
     threadId: v.string(),
-    organizationId: v.string(),
     contactSessionId: v.id("contactSessions"),
     status: v.union(
       v.literal("unresolved"),
@@ -25,14 +23,12 @@ export default defineSchema({
       v.literal("resolved")
     ),
   })
-    .index("by_organization_id", ["organizationId"])
     .index("by_contact_session_id", ["contactSessionId"])
     .index("by_thread_id", ["threadId"])
-    .index("by_status_and_organization_id", ["status", "organizationId"]),
+    .index("by_status", ["status"]),
   contactSessions: defineTable({
     name: v.string(),
     email: v.string(),
-    organizationId: v.string(),
     expiresAt: v.number(),
     metadata: v.optional(v.object({
       userAgent: v.optional(v.string()),
@@ -49,6 +45,5 @@ export default defineSchema({
       currentUrl: v.optional(v.string()),
     }))
   })
-  .index("by_organization_id", ["organizationId"])
   .index("by_expires_at", ["expiresAt"]),
 });
