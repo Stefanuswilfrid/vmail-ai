@@ -15,7 +15,10 @@
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.67",
-    "@convex-dev/agent": "^0.6.2",
-    "convex": "^1.39.1"
+    "@convex-dev/agent": "^0.1.16",
+    "@convex-dev/rag": "^0.7.5",
+    "ai": "^6.0.193",
+    "convex": "^1.39.1",
+    "zod": "^4.4.3"
   }
 }

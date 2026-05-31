@@ -4,7 +4,7 @@ import { useSetAtom } from "jotai";
 import { Button } from "@workspace/ui/components/button";
 import { contactSessionIdAtom, screenAtom } from "../../atoms/widget-atoms";
 import { WidgetHeader } from "../components/widget-header";
-import z from "zod";
+import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
