@@ -16,8 +16,10 @@
   "dependencies": {
     "@ai-sdk/openai": "^3.0.67",
     "@ai-sdk/provider-utils": "^4.0.27",
+    "@aws-sdk/client-secrets-manager": "^3.1079.0",
     "@convex-dev/agent": "^0.6.2",
     "@convex-dev/rag": "^0.7.5",
+    "@vapi-ai/server-sdk": "^1.2.0",
     "ai": "^6.0.193",
     "convex": "^1.39.1",
     "convex-helpers": "^0.1.118",

@@ -9,6 +9,7 @@ import {
     TableHeader,
     TableRow,
   } from "@workspace/ui/components/table";
+import { useVapiAssistants } from "../../hooks/use-vapi-data";
 export const VapiAssistantsTab = () => {
     const { data: assistants, isLoading } = useVapiAssistants();
 

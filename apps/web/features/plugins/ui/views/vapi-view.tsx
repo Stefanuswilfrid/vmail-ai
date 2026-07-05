@@ -6,6 +6,7 @@ import { Feature, PluginCard } from "../components/plugin-card";
 import { GlobeIcon, PhoneCallIcon, PhoneIcon, WorkflowIcon } from "lucide-react";
 import z from "zod";
 import { useState } from "react";
+import { VapiConnectedView } from "../components/vapi-connected-view";
 
 const vapiFeatures: Feature[] = [
     {

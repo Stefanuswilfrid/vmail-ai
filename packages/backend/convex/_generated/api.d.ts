@@ -10,10 +10,12 @@
 
 import type * as constants from "../constants.js";
 import type * as lib_demoOrg from "../lib/demoOrg.js";
+import type * as lib_secrets from "../lib/secrets.js";
 import type * as private_contactSessions from "../private/contactSessions.js";
 import type * as private_conversations from "../private/conversations.js";
 import type * as private_messages from "../private/messages.js";
 import type * as private_plugins from "../private/plugins.js";
+import type * as private_vapi from "../private/vapi.js";
 import type * as public_contactSessions from "../public/contactSessions.js";
 import type * as public_conversations from "../public/conversations.js";
 import type * as public_messages from "../public/messages.js";
@@ -25,6 +27,7 @@ import type * as system_ai_tools_resolveConversation from "../system/ai/tools/re
 import type * as system_ai_tools_search from "../system/ai/tools/search.js";
 import type * as system_contactSessions from "../system/contactSessions.js";
 import type * as system_conversations from "../system/conversations.js";
+import type * as system_plugins from "../system/plugins.js";
 
 import type {
   ApiFromModules,
@@ -35,10 +38,12 @@ import type {
 declare const fullApi: ApiFromModules<{
   constants: typeof constants;
   "lib/demoOrg": typeof lib_demoOrg;
+  "lib/secrets": typeof lib_secrets;
   "private/contactSessions": typeof private_contactSessions;
   "private/conversations": typeof private_conversations;
   "private/messages": typeof private_messages;
   "private/plugins": typeof private_plugins;
+  "private/vapi": typeof private_vapi;
   "public/contactSessions": typeof public_contactSessions;
   "public/conversations": typeof public_conversations;
   "public/messages": typeof public_messages;
@@ -50,6 +55,7 @@ declare const fullApi: ApiFromModules<{
   "system/ai/tools/search": typeof system_ai_tools_search;
   "system/contactSessions": typeof system_contactSessions;
   "system/conversations": typeof system_conversations;
+  "system/plugins": typeof system_plugins;
 }>;
 
 /**
