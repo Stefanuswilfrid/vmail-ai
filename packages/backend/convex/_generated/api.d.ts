@@ -15,6 +15,7 @@ import type * as private_contactSessions from "../private/contactSessions.js";
 import type * as private_conversations from "../private/conversations.js";
 import type * as private_messages from "../private/messages.js";
 import type * as private_plugins from "../private/plugins.js";
+import type * as private_secrets from "../private/secrets.js";
 import type * as private_vapi from "../private/vapi.js";
 import type * as public_contactSessions from "../public/contactSessions.js";
 import type * as public_conversations from "../public/conversations.js";
@@ -28,6 +29,7 @@ import type * as system_ai_tools_search from "../system/ai/tools/search.js";
 import type * as system_contactSessions from "../system/contactSessions.js";
 import type * as system_conversations from "../system/conversations.js";
 import type * as system_plugins from "../system/plugins.js";
+import type * as system_secrets from "../system/secrets.js";
 
 import type {
   ApiFromModules,
@@ -43,6 +45,7 @@ declare const fullApi: ApiFromModules<{
   "private/conversations": typeof private_conversations;
   "private/messages": typeof private_messages;
   "private/plugins": typeof private_plugins;
+  "private/secrets": typeof private_secrets;
   "private/vapi": typeof private_vapi;
   "public/contactSessions": typeof public_contactSessions;
   "public/conversations": typeof public_conversations;
@@ -56,6 +59,7 @@ declare const fullApi: ApiFromModules<{
   "system/contactSessions": typeof system_contactSessions;
   "system/conversations": typeof system_conversations;
   "system/plugins": typeof system_plugins;
+  "system/secrets": typeof system_secrets;
 }>;
 
 /**

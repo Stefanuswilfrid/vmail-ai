@@ -23,6 +23,33 @@ export async function getSecretValue(
     return await client.send(new GetSecretValueCommand({ SecretId: secretName }));
 };
 
+export async function upsertSecret(
+  secretName: string,
+  secretValue: Record<string, unknown>,
+): Promise<void> {
+  const client = createSecretsManagerClient();
+
+  try {
+    await client.send(
+      new CreateSecretCommand({
+        Name: secretName,
+        SecretString: JSON.stringify(secretValue),
+      }),
+    );
+  } catch (error) {
+    if (error instanceof ResourceExistsException) {
+      await client.send(
+        new PutSecretValueCommand({
+          SecretId: secretName,
+          SecretString: JSON.stringify(secretValue),
+        }),
+      );
+    } else {
+      throw error;
+    }
+  }
+}
+
 export function parseSecretString<T = Record<string, unknown>>(
     secret: GetSecretValueCommandOutput
   ): T | null {
