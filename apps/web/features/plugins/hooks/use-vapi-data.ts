@@ -51,4 +51,50 @@ export const useVapiAssistants = (): {
     }, []);
   
     return { data, isLoading, error };
-  };
+};
+
+export const useVapiPhoneNumbers = (): {
+  data: PhoneNumbers;
+  isLoading: boolean;
+  error: Error | null;
+} => {
+  const [data, setData] = useState<PhoneNumbers>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  const getPhoneNumbers = useAction(api.private.vapi.getPhoneNumbers);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchData = async () => {
+      try {
+        setIsLoading(true);
+        const result = await getPhoneNumbers();
+        if (cancelled) {
+          return;
+        }
+        setData(result);
+        setError(null);
+      } catch (error) {
+        if (cancelled) {
+          return;
+        }
+        setError(error as Error);
+        toast.error("Failed to fetch phone numbers");
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    fetchData();
+
+    return () => {
+      cancelled = true;
+    }
+  }, []);
+
+  return { data, isLoading, error };
+};
